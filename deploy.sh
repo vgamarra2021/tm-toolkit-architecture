@@ -21,3 +21,12 @@ up() {
 up "$root/proxy"
 up "$root/apps/plane"
 up "$root/apps/outline"
+
+echo
+echo "======== docker ps -a ========"
+docker ps -a
+echo
+echo "======== docker stats (snapshot) ========"
+sleep 3
+docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.NetIO}}"
+
