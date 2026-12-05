@@ -21,6 +21,7 @@ jobs:
           script: |
             set -euo pipefail
             cd "${{ secrets.VPS_PATH }}"
-            git pull --ff-only
-            chmod +x deploy.sh
+            git fetch origin
+            git reset --hard origin/main
+            chmod +x deploy.sh scripts/*.sh
             ./deploy.sh

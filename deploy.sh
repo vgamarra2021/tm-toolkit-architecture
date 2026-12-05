@@ -6,6 +6,11 @@ cd "$root"
 
 docker network inspect toolkit >/dev/null 2>&1 || docker network create toolkit
 
+if [[ -f "$root/apps/outline/.env" ]]; then
+  bash "$root/scripts/write-dex-config.sh"
+  chmod 644 "$root/apps/outline/dex/config.yaml" 2>/dev/null || true
+fi
+
 up() {
   docker compose --project-directory "$1" -f "$1/docker-compose.yml" \
     up -d --remove-orphans --pull missing
