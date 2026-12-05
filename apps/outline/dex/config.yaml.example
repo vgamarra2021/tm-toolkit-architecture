@@ -1,0 +1,25 @@
+issuer: https://docs.telemetriamovil.dev/dex
+storage:
+  type: sqlite3
+  config:
+    file: /var/dex/dex.db
+web:
+  http: 0.0.0.0:5556
+oauth2:
+  skipApprovalScreen: true
+enablePasswordDB: false
+staticClients:
+  - id: outline
+    name: Outline
+    secret: replace-with-oidc-client-secret
+    redirectURIs:
+      - https://docs.telemetriamovil.dev/auth/oidc.callback
+connectors:
+  - type: github
+    id: github
+    name: GitHub
+    config:
+      clientID: replace-with-github-client-id
+      clientSecret: replace-with-github-client-secret
+      redirectURI: https://docs.telemetriamovil.dev/dex/callback
+      orgs: []

@@ -1,6 +1,6 @@
 # TM Toolkit — documentación
 
-Stack self-hosted para un VPS OVH (8 GB RAM / 4 CPU / 80 GB SSD): **Plane** + **Outline** (login Google Workspace) detrás de **nginx**.
+Stack self-hosted para un VPS OVH (8 GB RAM / 4 CPU / 80 GB SSD): **Plane** + **Outline** (login GitHub personal vía Dex) detrás de **nginx**.
 
 ## Decisiones
 
@@ -8,7 +8,7 @@ Stack self-hosted para un VPS OVH (8 GB RAM / 4 CPU / 80 GB SSD): **Plane** + **
 - Plane y Outline aislados (cada uno con su Postgres y Redis).
 - **Dokploy fuera** hasta tener más RAM.
 - nginx es el único que publica HTTP. El proxy interno de Plane no sale al host.
-- Outline autentica con **Google Workspace** (`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`).
+- Outline autentica con **GitHub personal** vía Dex (OIDC). No hay login nativo GitHub en Outline.
 - Deploy: GitHub Actions en **push a `main`** y **botón manual**.
 
 ## Índice

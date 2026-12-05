@@ -10,3 +10,4 @@ certs/ssh/*.pub
 !certs/**/.gitkeep
 !certs/README.md
 !certs/ssh/ssh_config.example
+apps/outline/dex/config.yaml

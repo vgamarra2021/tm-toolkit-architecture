@@ -7,7 +7,7 @@ certs/cloudflare/  Origin PEM (nginx :443)
 certs/ssh/         clave PC → VPS
 proxy/          nginx :80→:443  plane.telemetriamovil.dev / docs.telemetriamovil.dev
 apps/plane/     Plane (proxy interno, sin puertos al host)
-apps/outline/   wiki + Google Workspace login
+apps/outline/   wiki + login GitHub (Dex)
 ```
 
 Documentación: [docs/README.md](docs/README.md)

@@ -11,11 +11,13 @@ server {
     ssl_certificate     /etc/nginx/certs/origin.pem;
     ssl_certificate_key /etc/nginx/certs/origin.key;
     ssl_protocols       TLSv1.2 TLSv1.3;
+    resolver 127.0.0.11 valid=10s ipv6=off;
 
     client_max_body_size 250m;
 
     location / {
-        proxy_pass http://plane:80;
+        set $up_plane http://plane:80;
+        proxy_pass $up_plane;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -34,11 +36,24 @@ server {
     ssl_certificate     /etc/nginx/certs/origin.pem;
     ssl_certificate_key /etc/nginx/certs/origin.key;
     ssl_protocols       TLSv1.2 TLSv1.3;
+    resolver 127.0.0.11 valid=10s ipv6=off;
 
     client_max_body_size 250m;
 
+    location /dex {
+        set $up_dex http://dex:5556;
+        proxy_pass $up_dex;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 60s;
+    }
+
     location / {
-        proxy_pass http://outline:3000;
+        set $up_outline http://outline:3000;
+        proxy_pass $up_outline;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;

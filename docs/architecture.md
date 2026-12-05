@@ -6,7 +6,7 @@ Tres proyectos Compose independientes, unidos por la red externa `toolkit`. ngin
 
 - **proxy** — `nginx:1.27-alpine`. Publica 80 (redirect) y 443. Certs Cloudflare Origin en `certs/cloudflare/`. Hosts: `plane.telemetriamovil.dev` → `plane:80`, `docs.telemetriamovil.dev` → `outline:3000`.
 - **plane** — Makeplane. Servicio `proxy` **sin ports** al host; alias `plane` en `toolkit`.
-- **outline** — app + Postgres 16 + Redis 7. `FILE_STORAGE=local`. Alias `outline`. Login: **Google Workspace** (`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`).
+- **outline** — app + Postgres 16 + Redis 7 + **Dex** (64m). Login: **GitHub personal** (OAuth App → Dex OIDC → Outline). Alias `outline` y `dex`.
 
 Dokploy no forma parte de este diseño.
 
@@ -17,7 +17,8 @@ flowchart TD
     User([Usuario]) --> Nginx[nginx HTTP]
     Nginx -->|"Host plane.*"| PlaneProxy[plane-proxy interno]
     Nginx -->|"Host docs.*"| Outline[outline :3000]
-    Outline --> Google{{Google Workspace OAuth}}
+    Outline --> Dex[dex]
+    Dex --> GitHub{{GitHub OAuth}}
 
     subgraph planeStack [stack plane]
         PlaneProxy --> Web[web]
@@ -109,7 +110,7 @@ flowchart LR
 2. Stacks aislados.
 3. Outline sin MinIO.
 4. Dokploy aplazado.
-5. Auth Outline = Google Workspace (limitación oficial; Gmail consumer no sirve).
+5. Auth Outline = GitHub personal vía Dex (OIDC). Outline no tiene GitHub nativo.
 6. `.env` no se commitea.
 
 ## Fuera de alcance

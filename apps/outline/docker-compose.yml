@@ -15,11 +15,27 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      dex:
+        condition: service_started
     networks:
       default: {}
       toolkit:
         aliases:
           - outline
+
+  dex:
+    image: ghcr.io/dexidp/dex:v2.41.1
+    restart: unless-stopped
+    mem_limit: 64m
+    command: ["dex", "serve", "/etc/dex/config.yaml"]
+    volumes:
+      - ./dex/config.yaml:/etc/dex/config.yaml:ro
+      - dex-data:/var/dex
+    networks:
+      default: {}
+      toolkit:
+        aliases:
+          - dex
 
   redis:
     image: redis:7-alpine
@@ -61,3 +77,5 @@ volumes:
     name: outline_pgdata
   redis-data:
     name: outline_redis
+  dex-data:
+    name: outline_dex

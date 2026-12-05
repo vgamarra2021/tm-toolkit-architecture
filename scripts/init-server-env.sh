@@ -18,6 +18,7 @@ plane_live="$(hex)"
 outline_pg="$(hex)"
 outline_secret="$(hex)"
 outline_utils="$(hex)"
+oidc_secret="$(hex)"
 
 cat > apps/plane/.env << EOF
 APP_DOMAIN=plane.telemetriamovil.dev
@@ -112,8 +113,14 @@ FILE_STORAGE_UPLOAD_MAX_SIZE=262144000
 FORCE_HTTPS=true
 PROXY_HEADERS_TRUSTED=true
 
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
+OIDC_CLIENT_ID=outline
+OIDC_CLIENT_SECRET=${oidc_secret}
+OIDC_ISSUER_URL=https://docs.telemetriamovil.dev/dex
+OIDC_DISPLAY_NAME=GitHub
+OIDC_SCOPES=openid profile email
 
 RATE_LIMITER_ENABLED=true
 ENABLE_UPDATES=false
@@ -121,7 +128,8 @@ LOG_LEVEL=info
 EOF
 
 chmod 600 proxy/.env apps/plane/.env apps/outline/.env
-echo "env listo en $root (GOOGLE_CLIENT_* vacíos)"
+bash "$root/scripts/write-dex-config.sh"
+echo "env listo en $root (GITHUB_CLIENT_* vacíos — crear OAuth App en GitHub)"
 ls -l proxy/.env apps/plane/.env apps/outline/.env
 echo "--- proxy/.env ---"
 cat proxy/.env

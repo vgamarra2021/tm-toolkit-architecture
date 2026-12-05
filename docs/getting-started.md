@@ -4,7 +4,7 @@
 
 - Docker Engine + Compose v2
 - DNS (o `*.localhost` en local): `plane.DOMINIO` y `docs.DOMINIO`
-- **Google Workspace** para Outline (no vale Gmail personal; Outline solo soporta Workspace)
+- GitHub OAuth App (cuentas personales) + Dex para Outline
 
 ## Primera vez
 
