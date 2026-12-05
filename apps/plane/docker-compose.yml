@@ -1,3 +1,5 @@
+name: plane
+
 x-db-env: &db-env
   PGHOST: ${PGHOST:-plane-db}
   PGDATABASE: ${PGDATABASE:-plane}
@@ -14,8 +16,6 @@ x-redis-env: &redis-env
   REDIS_SSL_CERT_REQS: ${REDIS_SSL_CERT_REQS:-required}
   REDIS_SSL_CA_CERTS: ${REDIS_SSL_CA_CERTS:-}
 
-# setup.sh generates these keys. The placeholder fallbacks keep older installs starting (MinIO and the
-# API must agree), and the API logs a critical warning while the placeholder secret is in use.
 x-minio-env: &minio-env
   MINIO_ROOT_USER: ${AWS_ACCESS_KEY_ID:-access-key}
   MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY:-secret-key}
@@ -40,7 +40,7 @@ x-proxy-env: &proxy-env
   SITE_ADDRESS: ${SITE_ADDRESS:-:80}
   TRUSTED_PROXIES: ${TRUSTED_PROXIES:-0.0.0.0/0}
 
-x-mq-env: &mq-env # RabbitMQ Settings
+x-mq-env: &mq-env
   RABBITMQ_HOST: ${RABBITMQ_HOST:-plane-mq}
   RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
   RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-plane}
@@ -63,7 +63,7 @@ x-app-env: &app-env
   AMQP_URL: ${AMQP_URL:-amqp://${RABBITMQ_USER:-plane}:${RABBITMQ_PASSWORD:-plane}@${RABBITMQ_HOST:-plane-mq}:${RABBITMQ_PORT:-5672}/${RABBITMQ_VHOST:-plane}}
   API_KEY_RATE_LIMIT: ${API_KEY_RATE_LIMIT:-60/minute}
   AUTHENTICATION_RATE_LIMIT: ${AUTHENTICATION_RATE_LIMIT:-10/minute}
-  NUM_PROXIES: ${NUM_PROXIES:-}
+  NUM_PROXIES: ${NUM_PROXIES:-1}
   MINIO_ENDPOINT_SSL: ${MINIO_ENDPOINT_SSL:-0}
   LIVE_SERVER_SECRET_KEY: ${LIVE_SERVER_SECRET_KEY}
   WEBHOOK_ALLOWED_IPS: ${WEBHOOK_ALLOWED_IPS:-}
@@ -72,6 +72,8 @@ x-app-env: &app-env
 services:
   web:
     image: makeplane/plane-frontend:${APP_RELEASE:-stable}
+    restart: unless-stopped
+    mem_limit: 192m
     deploy:
       replicas: ${WEB_REPLICAS:-1}
       restart_policy:
@@ -82,6 +84,8 @@ services:
 
   space:
     image: makeplane/plane-space:${APP_RELEASE:-stable}
+    restart: unless-stopped
+    mem_limit: 192m
     deploy:
       replicas: ${SPACE_REPLICAS:-1}
       restart_policy:
@@ -93,6 +97,8 @@ services:
 
   admin:
     image: makeplane/plane-admin:${APP_RELEASE:-stable}
+    restart: unless-stopped
+    mem_limit: 192m
     deploy:
       replicas: ${ADMIN_REPLICAS:-1}
       restart_policy:
@@ -104,6 +110,8 @@ services:
   live:
     stop_grace_period: 30s
     image: makeplane/plane-live:${APP_RELEASE:-stable}
+    restart: unless-stopped
+    mem_limit: 192m
     environment:
       <<: [*live-env, *redis-env]
     deploy:
@@ -117,6 +125,8 @@ services:
   api:
     image: makeplane/plane-backend:${APP_RELEASE:-stable}
     command: ./bin/docker-entrypoint-api.sh
+    restart: unless-stopped
+    mem_limit: 768m
     deploy:
       replicas: ${API_REPLICAS:-1}
       restart_policy:
@@ -133,6 +143,8 @@ services:
   worker:
     image: makeplane/plane-backend:${APP_RELEASE:-stable}
     command: ./bin/docker-entrypoint-worker.sh
+    restart: unless-stopped
+    mem_limit: 384m
     deploy:
       replicas: ${WORKER_REPLICAS:-1}
       restart_policy:
@@ -150,6 +162,8 @@ services:
   beat-worker:
     image: makeplane/plane-backend:${APP_RELEASE:-stable}
     command: ./bin/docker-entrypoint-beat.sh
+    restart: unless-stopped
+    mem_limit: 128m
     deploy:
       replicas: ${BEAT_WORKER_REPLICAS:-1}
       restart_policy:
@@ -167,6 +181,8 @@ services:
   migrator:
     image: makeplane/plane-backend:${APP_RELEASE:-stable}
     command: ./bin/docker-entrypoint-migrator.sh
+    restart: on-failure
+    mem_limit: 256m
     deploy:
       replicas: 1
       restart_policy:
@@ -179,10 +195,11 @@ services:
       - plane-db
       - plane-redis
 
-  # Comment this if you already have a database running
   plane-db:
     image: postgres:15.7-alpine
-    command: postgres -c 'max_connections=1000'
+    command: postgres -c max_connections=100 -c shared_buffers=128MB
+    restart: unless-stopped
+    mem_limit: 512m
     deploy:
       replicas: 1
       restart_policy:
@@ -194,6 +211,8 @@ services:
 
   plane-redis:
     image: valkey/valkey:7.2.11-alpine
+    restart: unless-stopped
+    mem_limit: 128m
     deploy:
       replicas: 1
       restart_policy:
@@ -203,6 +222,8 @@ services:
 
   plane-mq:
     image: rabbitmq:3.13.6-management-alpine
+    restart: unless-stopped
+    mem_limit: 256m
     deploy:
       replicas: 1
       restart_policy:
@@ -212,10 +233,11 @@ services:
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
 
-  # Comment this if you using any external s3 compatible storage
   plane-minio:
     image: docker.io/pgsty/silo:RELEASE.2026-09-16T00-00-00Z
     command: server /export --console-address ":9090"
+    restart: unless-stopped
+    mem_limit: 256m
     deploy:
       replicas: 1
       restart_policy:
@@ -225,24 +247,16 @@ services:
     volumes:
       - uploads:/export
 
-  # Comment this if you already have a reverse proxy running
   proxy:
     image: makeplane/plane-proxy:${APP_RELEASE:-stable}
+    restart: unless-stopped
+    mem_limit: 64m
     deploy:
       replicas: 1
       restart_policy:
         condition: any
     environment:
       <<: *proxy-env
-    ports:
-      - target: 80
-        published: ${LISTEN_HTTP_PORT:-80}
-        protocol: tcp
-        mode: host
-      - target: 443
-        published: ${LISTEN_HTTPS_PORT:-443}
-        protocol: tcp
-        mode: host
     volumes:
       - proxy_config:/config
       - proxy_data:/data
@@ -252,15 +266,34 @@ services:
       - space
       - admin
       - live
+    networks:
+      default: {}
+      toolkit:
+        aliases:
+          - plane
 
 volumes:
   pgdata:
+    name: plane_pgdata
   redisdata:
+    name: plane_redis
   uploads:
+    name: plane_uploads
   logs_api:
+    name: plane_logs_api
   logs_worker:
+    name: plane_logs_worker
   logs_beat-worker:
+    name: plane_logs_beat
   logs_migrator:
+    name: plane_logs_migrator
   rabbitmq_data:
+    name: plane_rabbitmq
   proxy_config:
+    name: plane_proxy_config
   proxy_data:
+    name: plane_proxy_data
+
+networks:
+  toolkit:
+    external: true

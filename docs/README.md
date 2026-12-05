@@ -1,0 +1,33 @@
+# TM Toolkit — documentación
+
+Stack self-hosted para un VPS OVH (8 GB RAM / 4 CPU / 80 GB SSD): **Plane** + **Outline** (login Google Workspace) detrás de **nginx**.
+
+## Decisiones
+
+- Un directorio = un stack Compose.
+- Plane y Outline aislados (cada uno con su Postgres y Redis).
+- **Dokploy fuera** hasta tener más RAM.
+- nginx es el único que publica HTTP. El proxy interno de Plane no sale al host.
+- Outline autentica con **Google Workspace** (`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`).
+- Deploy: GitHub Actions en **push a `main`** y **botón manual**.
+
+## Índice
+
+| Doc | Contenido |
+|---|---|
+| [setup.md](setup.md) | Paso a paso VPS + secrets + Google (**empieza aquí**) |
+| [bootstrap-vps.md](bootstrap-vps.md) | Qué hace `bootstrap-vps.sh` (leer **antes** de correrlo) |
+| [architecture.md](architecture.md) | Layout, red, RAM, diagramas |
+| [getting-started.md](getting-started.md) | Cómo levantar en local |
+| [deploy.md](deploy.md) | Actions y volúmenes persistentes |
+
+## Layout
+
+```
+certs/cloudflare/ Origin PEM (nginx)
+certs/ssh/        clave PC → VPS
+proxy/           nginx :80 → :443, hosts plane/docs.telemetriamovil.dev
+apps/plane/      Plane + Postgres/Redis/RabbitMQ/MinIO (sin publish)
+apps/outline/    Outline + Postgres/Redis, disco local, Google login
+deploy.sh        crea red toolkit y hace up de los tres
+```

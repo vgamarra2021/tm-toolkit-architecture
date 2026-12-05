@@ -1,0 +1,12 @@
+.env
+**/.env
+!.env.example
+!**/.env.example
+certs/cloudflare/*.pem
+certs/cloudflare/*.key
+certs/cloudflare/*.crt
+certs/ssh/*.key
+certs/ssh/*.pub
+!certs/**/.gitkeep
+!certs/README.md
+!certs/ssh/ssh_config.example

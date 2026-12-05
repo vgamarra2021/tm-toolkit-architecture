@@ -1,0 +1,26 @@
+# Secrets (Settings → Secrets and variables → Actions → Secrets):
+#   VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_PATH
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy stacks on VPS
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+            cd "${{ secrets.VPS_PATH }}"
+            git pull --ff-only
+            chmod +x deploy.sh
+            ./deploy.sh
