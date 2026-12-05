@@ -15,8 +15,12 @@ Stack self-hosted para un VPS OVH (8 GB RAM / 4 CPU / 80 GB SSD): **Plane** + **
 
 | Doc | Contenido |
 |---|---|
-| [setup.md](setup.md) | Paso a paso VPS + secrets + Google (**empieza aquí**) |
-| [bootstrap-vps.md](bootstrap-vps.md) | Qué hace `bootstrap-vps.sh` (leer **antes** de correrlo) |
+| [setup.md](setup.md) | Paso a paso VPS + secrets (**empieza aquí**) |
+| [auth.md](auth.md) | Login GitHub Plane/Outline; org **pendiente** |
+| [permisos.md](permisos.md) | Roles Plane y Outline |
+| [plane.md](plane.md) | Conceptos Plane: States, Views, Pages, Intake |
+| [outline.md](outline.md) | Conceptos Outline: collections, docs, share |
+| [bootstrap-vps.md](bootstrap-vps.md) | Qué hace `bootstrap-vps.sh` |
 | [architecture.md](architecture.md) | Layout, red, RAM, diagramas |
 | [getting-started.md](getting-started.md) | Cómo levantar en local |
 | [deploy.md](deploy.md) | Actions y volúmenes persistentes |
