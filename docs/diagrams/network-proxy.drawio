@@ -1,0 +1,157 @@
+<mxfile host="65bd71144e">
+    <diagram id="fP5a-Xqww5T7enpap4Ms" name="Page-1">
+        <mxGraphModel dx="1690" dy="1322" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-41" parent="1" style="whiteSpace=wrap;html=1;" value="" vertex="1">
+                    <mxGeometry height="430" width="830" x="20" y="850" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-3" edge="1" parent="1" source="5fr90EQB52ARmdvnb5_L-1" style="edgeStyle=none;html=1;" target="5fr90EQB52ARmdvnb5_L-2" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-1" parent="1" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png;labelPerimeter=1;fontStyle=3" value="OVH VPS" vertex="1">
+                    <mxGeometry height="80" width="80" x="525" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=#d6b656;fillColor=#fff2cc;align=center;verticalAlign=middle;rounded=0;" value="8gb RAM&lt;br&gt;80GB SSD&lt;br&gt;4 cores" vertex="1">
+                    <mxGeometry height="80" width="60" x="535" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;strong style=&quot;font-family: Arial; color: rgb(77, 85, 146); font-size: 16px; text-align: left; background-color: rgb(255, 255, 255); font-weight: bold;&quot;&gt;57.129.128.171&lt;/strong&gt;" vertex="1">
+                    <mxGeometry height="30" width="130" x="500" y="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-6" parent="1" style="shape=ellipse;perimeter=ellipsePerimeter;points=[[0.5,0,0],[1,0.5,0],[0.5,1,0],[0,0.5,0],[0.146,0.146,0],[0.854,0.146,0],[0.854,0.854,0],[0.146,0.854,0]];fillColor=#000000;aspect=fixed;resizable=0;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;strokeColor=none;fontSize=14;labelPerimeter=1;" value="TM Admins" vertex="1">
+                    <mxGeometry height="48" width="48" x="246" y="171" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-7" parent="5fr90EQB52ARmdvnb5_L-6" style="fillColor=#ffffff;strokeColor=none;dashed=0;outlineConnect=0;html=1;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;part=1;movable=0;resizable=0;rotatable=0;shape=mxgraph.ibm_cloud.group;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="24" relative="1" width="24" as="geometry">
+                        <mxPoint x="12" y="12" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-10" parent="1" style="whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Clave publica" vertex="1">
+                    <mxGeometry height="30" width="100" x="220" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-11" parent="1" style="whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Clave privada" vertex="1">
+                    <mxGeometry height="30" width="100" x="220" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-12" edge="1" parent="1" style="edgeStyle=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="5fr90EQB52ARmdvnb5_L-5">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="300" y="195" as="sourcePoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-13" connectable="0" parent="5fr90EQB52ARmdvnb5_L-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontStyle=3" value="Puerto 22 (SSH)" vertex="1">
+                    <mxGeometry relative="1" x="0.01" y="1" as="geometry">
+                        <mxPoint x="-1" y="1" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-14" edge="1" parent="1" style="edgeStyle=none;html=1;">
+                    <mxGeometry relative="1" x="0.15" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="340" y="210"/>
+                            <mxPoint x="340" y="250"/>
+                        </Array>
+                        <mxPoint x="300" y="210" as="sourcePoint"/>
+                        <mxPoint x="500" y="250" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-15" connectable="0" parent="5fr90EQB52ARmdvnb5_L-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontStyle=3" value="Puerto 80/443 (HTTP/S)" vertex="1">
+                    <mxGeometry relative="1" x="0.4167" y="-2" as="geometry">
+                        <mxPoint x="-12" y="-2" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-16" parent="1" style="whiteSpace=wrap;html=1;" value="" vertex="1">
+                    <mxGeometry height="240" width="660" x="90" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-17" edge="1" parent="1" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;dashPattern=8 8;strokeWidth=2;shape=wire;dashed=1;" value="">
+                    <mxGeometry relative="1" width="100" as="geometry">
+                        <Array as="points"/>
+                        <mxPoint x="350" y="260" as="sourcePoint"/>
+                        <mxPoint x="80" y="530" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-18" edge="1" parent="1" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;dashPattern=8 8;strokeWidth=2;shape=wire;dashed=1;" value="">
+                    <mxGeometry relative="1" width="100" as="geometry">
+                        <Array as="points"/>
+                        <mxPoint x="610" y="270" as="sourcePoint"/>
+                        <mxPoint x="750" y="530" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-19" parent="1" style="whiteSpace=wrap;html=1;" value="Puerto 80 (HTTP)" vertex="1">
+                    <mxGeometry height="60" width="120" x="126" y="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-20" parent="1" style="whiteSpace=wrap;html=1;" value="Puerto 443 (HTTPS)" vertex="1">
+                    <mxGeometry height="60" width="120" x="126" y="680" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-23" edge="1" parent="1" source="5fr90EQB52ARmdvnb5_L-21" style="edgeStyle=none;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="5fr90EQB52ARmdvnb5_L-20">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-24" connectable="0" parent="5fr90EQB52ARmdvnb5_L-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="Outline/Plane&lt;br&gt;Website" vertex="1">
+                    <mxGeometry relative="1" x="0.0492" y="-2" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-21" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Servidor Web (NGINX)" vertex="1">
+                    <mxGeometry height="80" width="180" x="360" y="620" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-22" edge="1" parent="1" source="5fr90EQB52ARmdvnb5_L-21" style="endArrow=classic;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" target="5fr90EQB52ARmdvnb5_L-19" value="">
+                    <mxGeometry height="50" relative="1" width="50" as="geometry">
+                        <mxPoint x="460" y="790" as="sourcePoint"/>
+                        <mxPoint x="510" y="740" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-28" edge="1" parent="1" source="5fr90EQB52ARmdvnb5_L-25" style="edgeStyle=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="5fr90EQB52ARmdvnb5_L-21">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-25" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Plane" vertex="1">
+                    <mxGeometry height="60" width="100" x="605" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-29" edge="1" parent="1" source="5fr90EQB52ARmdvnb5_L-26" style="edgeStyle=none;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="5fr90EQB52ARmdvnb5_L-21">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-26" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Outline" vertex="1">
+                    <mxGeometry height="60" width="100" x="605" y="670" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=3" value="Certificado SSL" vertex="1">
+                    <mxGeometry height="40" width="80" x="410" y="680" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-31" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1" value="Aquí NGINX se usa como Proxy Reverso" vertex="1">
+                    <mxGeometry height="48" width="144" x="353" y="550" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-32" parent="1" style="image;html=1;image=img/lib/clip_art/computers/Laptop_128x128.png;labelPerimeter=1;fontStyle=1" value="Xiomara Laptop" vertex="1">
+                    <mxGeometry height="80" width="80" x="90" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-38" edge="1" parent="1" source="5fr90EQB52ARmdvnb5_L-33" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="690" y="980" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-33" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Servidor Web (NGINX)" vertex="1">
+                    <mxGeometry height="80" width="100" x="370" y="1030" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-34" parent="1" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png;labelPerimeter=1;fontStyle=3" value="OVH VPS Mexico" vertex="1">
+                    <mxGeometry height="80" width="80" x="380" y="920" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-35" parent="1" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png;labelPerimeter=1;fontStyle=3" value="Servidores Netflix Mexico" vertex="1">
+                    <mxGeometry height="80" width="80" x="705" y="940" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-36" parent="1" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png;labelPerimeter=1;fontStyle=3" value="Servidores Netflix Perú" vertex="1">
+                    <mxGeometry height="80" width="80" x="380" y="1170" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-37" edge="1" parent="1" source="5fr90EQB52ARmdvnb5_L-32" style="endArrow=classic;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="5fr90EQB52ARmdvnb5_L-33" value="">
+                    <mxGeometry height="50" relative="1" width="50" as="geometry">
+                        <mxPoint x="180" y="1050" as="sourcePoint"/>
+                        <mxPoint x="340" y="1210" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-39" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1" value="Aquí NGINX se usa como Proxy" vertex="1">
+                    <mxGeometry height="48" width="144" x="353" y="860" as="geometry"/>
+                </mxCell>
+                <mxCell id="5fr90EQB52ARmdvnb5_L-40" edge="1" parent="1" source="5fr90EQB52ARmdvnb5_L-32" style="endArrow=classic;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="5fr90EQB52ARmdvnb5_L-36" value="">
+                    <mxGeometry height="50" relative="1" width="50" as="geometry">
+                        <mxPoint x="350" y="1100" as="sourcePoint"/>
+                        <mxPoint x="540" y="1120" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
